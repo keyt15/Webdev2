@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Car List</title>
+    <link th:href="@{/css/carStyle.css}" rel="stylesheet">
+</head>
+<body>
+<h1>Available Cars</h1>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>License Plate</th>
+        <th>Make</th>
+        <th>Model</th>
+        <th>Year</th>
+        <th>Color</th>
+        <th>Body Type</th>
+        <th>Engine Type</th>
+        <th>Actions</th>
+    </tr>
+    <tr th:each="car : ${cars}">
+        <td th:text="${car.id}"></td>
+        <td th:text="${car.licensePlate}"></td>
+        <td th:text="${car.make}"></td>
+        <td th:text="${car.model}"></td>
+        <td th:text="${car.year}"></td>
+        <td th:text="${car.color}"></td>
+        <td th:text="${car.bodyType}"></td>
+        <td th:text="${car.engineType}"></td>
+        <td>
+            <a th:href="@{/edit(id=${car.id})}">Edit</a> |
+            <a th:href="@{/delete(id=${car.id})}">Delete</a>
+        </td>
+    </tr>
+</table>
+<br>
+<a href="/add">Add New Car</a>
+</body>
+</html>

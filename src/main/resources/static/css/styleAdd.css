@@ -1,0 +1,86 @@
+/* Page background */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f8ff; /* flat light blue */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Form container */
+.form-container {
+    background: white;
+    padding: 25px 30px;
+    border: 1px solid #cce6ff;
+    border-radius: 6px;
+    width: 400px;
+    max-width: 95%;
+}
+
+/* Title */
+.form-container h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #004080; /* dark blue */
+    font-size: 20px;
+}
+
+/* Labels */
+.form-container label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #003366;
+    font-size: 14px;
+}
+
+/* Inputs and selects */
+.form-container input,
+.form-container select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #b3d9ff;
+    border-radius: 4px;
+    background-color: #ffffff;
+    font-size: 14px;
+}
+
+/* Action buttons */
+.action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+button {
+    background-color: #4da6ff;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background-color: #1a75ff;
+}
+
+/* Cancel button */
+.button.cancel {
+    text-decoration: none;
+    background-color: #e6f2ff;
+    color: #004080;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.button.cancel:hover {
+    background-color: #cce6ff;
+}
