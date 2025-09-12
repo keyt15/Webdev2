@@ -1,75 +1,73 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Car</title>
-    <link th:href="@{/css/styleAdd.css}" rel="stylesheet">
+    <link th:href="@{/css/add.css}" rel="stylesheet">
+    <title>Add Car</title>
 </head>
 <body>
 <div class="form-container">
-    <h1>Edit Car</h1>
-    <form th:action="@{/update}" method="post" th:object="${car}">
-        <!-- hidden ID to keep track of which car -->
-        <input type="hidden" th:field="*{id}">
+    <h1>Add New Car</h1>
+    <form th:action="@{/save}" th:object="${car}" method="post">
+        <label>Make</label>
+        <input type="text" th:field="*{make}" placeholder="Make" />
+        <div th:if="${#fields.hasErrors('make')}" th:errors="*{make}" class="error-message"></div>
 
-        <div>
-            <label for="licensePlate">License Plate</label>
-            <input type="text" id="licensePlate" th:field="*{licensePlate}" required>
-        </div>
+        <label>Model</label>
+        <input type="text" th:field="*{model}" placeholder="Model" />
+        <div th:if="${#fields.hasErrors('model')}" th:errors="*{model}" class="error-message"></div>
 
-        <div>
-            <label for="make">Make</label>
-            <input type="text" id="make" th:field="*{make}" required>
-        </div>
+        <label>Year</label>
+        <input type="number" th:field="*{year}" placeholder="Year" />
+        <div th:if="${#fields.hasErrors('year')}" th:errors="*{year}" class="error-message"></div>
 
-        <div>
-            <label for="model">Model</label>
-            <input type="text" id="model" th:field="*{model}" required>
-        </div>
+        <label>Color</label>
+        <select th:field="*{color}">
+            <option value="" disabled selected>Select Color</option>
+            <option value="Red" th:selected="${car.color == 'Red'}">Red</option>
+            <option value="Blue" th:selected="${car.color == 'Blue'}">Blue</option>
+            <option value="Green" th:selected="${car.color == 'Green'}">Green</option>
+            <option value="Black" th:selected="${car.color == 'Black'}">Black</option>
+            <option value="White" th:selected="${car.color == 'White'}">White</option>
+        </select>
+        <div th:if="${#fields.hasErrors('color')}" th:errors="*{color}" class="error-message"></div>
 
-        <div>
-            <label for="year">Year</label>
-            <input type="number" id="year" th:field="*{year}" min="1900" max="2099" required>
-        </div>
+        <label>Body Type</label>
+        <select th:field="*{bodyType}">
+            <option value="" disabled selected>Select Body Type</option>
+            <option value="Sedan" th:selected="${car.bodyType == 'Sedan'}">Sedan</option>
+            <option value="SUV" th:selected="${car.bodyType == 'SUV'}">SUV</option>
+            <option value="Coupe" th:selected="${car.bodyType == 'Coupe'}">Coupe</option>
+            <option value="Convertible" th:selected="${car.bodyType == 'Convertible'}">Convertible</option>
+            <option value="Hatchback" th:selected="${car.bodyType == 'Hatchback'}">Hatchback</option>
+        </select>
+        <div th:if="${#fields.hasErrors('bodyType')}" th:errors="*{bodyType}" class="error-message"></div>
 
-        <div>
-            <label for="color">Color</label>
-            <input type="text" id="color" th:field="*{color}">
-        </div>
+        <label>Engine Type</label>
+        <select th:field="*{engineType}">
+            <option value="" disabled selected>Select Engine Type</option>
+            <option value="Gasoline" th:selected="${car.engineType == 'Gasoline'}">Gasoline</option>
+            <option value="Diesel" th:selected="${car.engineType == 'Diesel'}">Diesel</option>
+            <option value="Electric" th:selected="${car.engineType == 'Electric'}">Electric</option>
+            <option value="Hybrid" th:selected="${car.engineType == 'Hybrid'}">Hybrid</option>
+        </select>
+        <div th:if="${#fields.hasErrors('engineType')}" th:errors="*{engineType}" class="error-message"></div>
 
-        <div>
-            <label for="bodyType">Body Type</label>
-            <select id="bodyType" th:field="*{bodyType}">
-                <option value="Sedan">Sedan</option>
-                <option value="SUV">SUV</option>
-                <option value="Hatchback">Hatchback</option>
-                <option value="Coupe">Coupe</option>
-                <option value="Truck">Truck</option>
-            </select>
-        </div>
+        <label>License Plate</label>
+        <input type="text" th:field="*{licensePlate}" placeholder="License Plate" />
+        <div th:if="${#fields.hasErrors('licensePlate')}" th:errors="*{licensePlate}" class="error-message"></div>
 
-        <div>
-            <label for="engineType">Engine Type</label>
-            <select id="engineType" th:field="*{engineType}">
-                <option value="Gasoline">Gasoline</option>
-                <option value="Diesel">Diesel</option>
-                <option value="Hybrid">Hybrid</option>
-                <option value="Electric">Electric</option>
-            </select>
-        </div>
-
-        <div>
-            <label for="transmission">Transmission</label>
-            <select id="transmission" th:field="*{transmission}">
-                <option value="Manual">Manual</option>
-                <option value="Automatic">Automatic</option>
-            </select>
-        </div>
+        <label>Transmission</label>
+        <select th:field="*{transmission}">
+            <option value="" disabled selected>Select Transmission</option>
+            <option value="Manual" th:selected="${car.transmission == 'Manual'}">Manual</option>
+            <option value="Automatic" th:selected="${car.transmission == 'Automatic'}">Automatic</option>
+        </select>
+        <div th:if="${#fields.hasErrors('transmission')}" th:errors="*{transmission}" class="error-message"></div>
 
         <div class="action">
-            <button type="submit">Update Car</button>
-            <a th:href="@{/}" class="button cancel">Cancel</a>
+            <button type="submit">Add Car</button>
+            <a th:href="@{/cars}" class="button cancel">Back to List</a>
         </div>
     </form>
 </div>

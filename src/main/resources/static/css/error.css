@@ -1,0 +1,132 @@
+/* Ocean-themed & vibrant error page */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #00b4db, #0083b0); /* Vibrant ocean gradient */
+    color: #012a4a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    animation: backgroundFlow 15s ease infinite alternate;
+}
+
+@keyframes backgroundFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+.error-container {
+    background: linear-gradient(145deg, #e0f7fa, #ffffff);
+    padding: 3rem 3.5rem;
+    border-radius: 20px;
+    box-shadow:
+            0 15px 40px rgba(0, 123, 255, 0.25),
+            0 0 30px rgba(0, 188, 212, 0.2);
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    animation: fadeInScale 0.8s ease-out forwards;
+    position: relative;
+}
+
+.error-container::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    bottom: -10px;
+    left: -10px;
+    z-index: -1;
+    background: linear-gradient(to right, #00c6ff, #0072ff);
+    border-radius: 25px;
+    filter: blur(20px);
+    opacity: 0.4;
+}
+
+h1 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    color: #014f86;
+    text-shadow: 2px 2px 8px rgba(1, 79, 134, 0.3);
+    letter-spacing: 2px;
+    animation: fadeInSlide 1s ease-in-out;
+}
+
+p {
+    font-size: 1.4rem;
+    margin-bottom: 2rem;
+    color: #0277bd;
+    line-height: 1.6;
+    animation: fadeInSlide 1.2s ease-in-out;
+}
+
+a {
+    display: inline-block;
+    background: linear-gradient(to right, #00bcd4, #2196f3);
+    color: #fff;
+    padding: 0.8rem 2.2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow:
+            0 5px 20px rgba(33, 150, 243, 0.5),
+            0 0 10px rgba(0, 188, 212, 0.3);
+    transition: all 0.3s ease-in-out;
+    animation: pulse 2s infinite;
+}
+
+a:hover,
+a:focus {
+    background: linear-gradient(to right, #0288d1, #01579b);
+    box-shadow:
+            0 8px 25px rgba(1, 87, 155, 0.7),
+            0 0 15px rgba(2, 136, 209, 0.4);
+    transform: scale(1.05);
+    outline: none;
+}
+
+/* Animations */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeInSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(33, 150, 243, 0.4);
+    }
+    70% {
+        transform: scale(1.02);
+        box-shadow: 0 0 20px rgba(33, 150, 243, 0.4);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(33, 150, 243, 0.4);
+    }
+}

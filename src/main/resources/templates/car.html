@@ -3,24 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <title>Car List</title>
-    <link th:href="@{/css/carStyle.css}" rel="stylesheet">
+    <link th:href="@{/css/car.css}" rel="stylesheet">
 </head>
 <body>
-<h1>Available Cars</h1>
+<h1>Cars List</h1>
+
 <table border="1">
     <tr>
-        <th>ID</th>
+        <th>id</th> <!-- Number header -->
         <th>License Plate</th>
         <th>Make</th>
         <th>Model</th>
         <th>Year</th>
-        <th>Color</th>
+        <th id="color1">Color</th>  <!-- Added id here -->
         <th>Body Type</th>
         <th>Engine Type</th>
+        <th>Transmission</th> <!-- New Column -->
         <th>Actions</th>
     </tr>
-    <tr th:each="car : ${cars}">
-        <td th:text="${car.id}"></td>
+    <tr th:each="car, iterStat : ${cars}">
+        <td th:text="${iterStat.index + 1}"></td> <!-- Row number -->
         <td th:text="${car.licensePlate}"></td>
         <td th:text="${car.make}"></td>
         <td th:text="${car.model}"></td>
@@ -28,13 +30,22 @@
         <td th:text="${car.color}"></td>
         <td th:text="${car.bodyType}"></td>
         <td th:text="${car.engineType}"></td>
+        <td th:text="${car.transmission}"></td> <!-- New Value -->
         <td>
             <a th:href="@{/edit(id=${car.id})}">Edit</a> |
             <a th:href="@{/delete(id=${car.id})}">Delete</a>
         </td>
     </tr>
 </table>
+
 <br>
-<a href="/add">Add New Car</a>
+<div class="button-bar">
+    <a class="add-button" th:href="@{/add}">Add New Car</a>
+    <form th:action="@{/logout}" method="post" style="margin:0;">
+        <button type="submit" class="logout-button">Logout</button>
+    </form>
+</div>
+
+
 </body>
 </html>

@@ -1,0 +1,156 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #caf0f8, #ade8f4, #90e0ef);
+    color: #023e8a;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+form {
+    background-color: #ffffff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 102, 204, 0.1);
+
+    /* ⬇️ Sizes copied from your latest reference */
+    width: 90vw;
+    max-width: 500px;
+    min-width: 320px;
+    max-height: 90vh;
+
+    overflow-y: auto;
+    box-sizing: border-box;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+form div {
+    margin-bottom: 20px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+    color: #0077b6;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #023047;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #90e0ef;
+    border-radius: 6px;
+    box-sizing: border-box;
+    background: #f9fdff;
+    transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    border-color: #00b4d8;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 180, 216, 0.15);
+    background: #e0f7ff;
+}
+
+button[type="submit"] {
+    width: 100%;
+    background: linear-gradient(to right, #0077b6, #00b4d8);
+    color: white;
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 119, 182, 0.3);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-weight: bold;
+}
+
+button[type="submit"]:hover {
+    background: linear-gradient(to right, #023e8a, #0096c7);
+    transform: scale(1.02);
+}
+
+a {
+    display: block;
+    margin-top: 15px;
+    text-align: center;
+    text-decoration: none;
+    color: #0077b6;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #0096c7;
+    text-decoration: underline;
+}
+
+.error-message {
+    color: #d00000;
+    font-size: 0.85rem;
+    margin-top: 4px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 400px), (max-height: 500px) {
+    form {
+        padding: 20px 24px;
+        width: 90vw;
+    }
+
+    h1 {
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+    }
+
+    label {
+        font-size: 0.8rem;
+    }
+
+    input {
+        font-size: 0.85rem;
+        padding: 8px;
+    }
+
+    button[type="submit"] {
+        font-size: 0.95rem;
+        padding: 10px;
+    }
+
+    a {
+        font-size: 0.8rem;
+        margin-top: 12px;
+    }
+}

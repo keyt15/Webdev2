@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add New Car</title>
-    <link th:href="@{/css/styleAdd.css}" rel="stylesheet">
+    <title>Update Car</title>
+    <link th:href="@{/css/edit.css}" rel="stylesheet">
 </head>
 <body>
 <div class="form-container">
-    <h1>Add New Car</h1>
-    <form th:action="@{/save}" method="post" th:object="${car}">
+    <h1>Update Car</h1>
+    <form th:action="@{/update}" method="post" th:object="${car}" novalidate>
+        <input type="hidden" th:field="*{id}" />
         <div>
             <label for="licensePlate">License Plate</label>
             <input type="text" id="licensePlate" th:field="*{licensePlate}">
@@ -68,8 +69,8 @@
         </div>
 
         <div class="action">
-            <button type="submit">Add Car</button>
-            <a th:href="@{/}" class="button cancel">Cancel</a>
+            <button type="submit">Update</button>
+            <a th:href="@{/cars}" class="button cancel">Cancel</a>
         </div>
     </form>
 </div>

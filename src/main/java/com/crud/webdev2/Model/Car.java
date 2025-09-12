@@ -1,27 +1,31 @@
 package com.crud.webdev2.Model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Car {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
 
     private String make;
     private String model;
-    private int year;
+    private Integer year;
     private String color;
     private String bodyType;
     private String engineType;
     private String licensePlate;
-    private String transmission; // ✅ New field
+    private String transmission;
 
-    public int getId() {
+    // Getters and Setters...
+
+    public Long getId() {
         return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getMake() {
@@ -40,11 +44,11 @@ public class Car {
         this.model = model;
     }
 
-    public int getYear() {
+    public Integer getYear() {
         return year;
     }
 
-    public void setYear(int year) {
+    public void setYear(Integer year) {
         this.year = year;
     }
 

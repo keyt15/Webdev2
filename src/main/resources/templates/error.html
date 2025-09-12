@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Error - Something went wrong</title>
+    <link rel="stylesheet" th:href="@{/css/error.css}" />
+</head>
+<body>
+<main role="main" class="error-container">
+    <h1>Error</h1>
+    <p>Something went wrong. Please try again later.</p>
+    <a th:href="@{/cars}" aria-label="Back to Home">← Back to Home</a>
+</main>
+</body>
+</html>

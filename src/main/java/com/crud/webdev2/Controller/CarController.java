@@ -1,9 +1,12 @@
 package com.crud.webdev2.Controller;
 
-import com.crud.webdev2.CarRepository;
+import com.crud.webdev2.DTO.CarDTO;
 import com.crud.webdev2.Model.Car;
+import com.crud.webdev2.Repository.CarRepository;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,48 +20,93 @@ public class CarController {
         this.carRepository = carRepository;
     }
 
-    // ✅ List Cars
-    @GetMapping("/")
+    // Changed from "/" to "/cars"
+    @GetMapping("/cars")
     public String index(Model model) {
         List<Car> cars = carRepository.findAll();
         model.addAttribute("cars", cars);
-        return "car";
+        return "car"; // your list view (car.html)
     }
 
-    // ✅ Add Car Form
     @GetMapping("/add")
-    public String create(Model model) {
-        model.addAttribute("car", new Car());
-        return "add";
+    public String showAddForm(Model model) {
+        model.addAttribute("car", new CarDTO());
+        return "add"; // your form view (add.html)
     }
 
-    // ✅ Save New Car
     @PostMapping("/save")
-    public String save(@ModelAttribute Car car) {
-        carRepository.save(car);
-        return "redirect:/";
+    public String save(@ModelAttribute("car") @Valid CarDTO car, BindingResult result, Model model) {
+        if (result.hasErrors()) {
+            model.addAttribute("car", car);
+            return "add";
+        }
+
+        Car newCar = new Car();
+        newCar.setMake(car.getMake());
+        newCar.setModel(car.getModel());
+        newCar.setYear(car.getYear());
+        newCar.setColor(car.getColor());
+        newCar.setBodyType(car.getBodyType());
+        newCar.setEngineType(car.getEngineType());
+        newCar.setLicensePlate(car.getLicensePlate());
+        newCar.setTransmission(car.getTransmission());
+
+        carRepository.save(newCar);
+        return "redirect:/cars";  // redirect to new URL
     }
 
-    // ✅ Delete Car
-    @GetMapping("/delete")
-    public String delete(@RequestParam("id") int id) {
-        carRepository.deleteById(id);
-        return "redirect:/";
-    }
-
-    // ✅ Edit Car Form
     @GetMapping("/edit")
-    public String edit(@RequestParam("id") int id, Model model) {
+    public String edit(@RequestParam("id") Long id, Model model) {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Invalid car ID: " + id));
-        model.addAttribute("car", car);
+
+        CarDTO carDto = new CarDTO();
+        carDto.setId(car.getId());
+        carDto.setMake(car.getMake());
+        carDto.setModel(car.getModel());
+        carDto.setYear(car.getYear());
+        carDto.setColor(car.getColor());
+        carDto.setBodyType(car.getBodyType());
+        carDto.setEngineType(car.getEngineType());
+        carDto.setLicensePlate(car.getLicensePlate());
+        carDto.setTransmission(car.getTransmission());
+
+        model.addAttribute("car", carDto);
         return "edit";
     }
 
-    // ✅ Update Car
     @PostMapping("/update")
-    public String update(@ModelAttribute Car car) {
-        carRepository.save(car); // save() works for both new + existing cars
-        return "redirect:/";
+    public String update(@ModelAttribute("car") @Valid CarDTO carDTO, BindingResult bindingResult, Model model) {
+        if (bindingResult.hasErrors()) {
+            // add model attributes
+            return "edit";
+        }
+
+        Car existingCar = carRepository.findById(carDTO.getId()).orElse(null);
+        if (existingCar == null) {
+            return "redirect:/cars";
+        }
+
+        // update fields
+        existingCar.setMake(carDTO.getMake());
+        existingCar.setModel(carDTO.getModel());
+        existingCar.setYear(carDTO.getYear());
+        existingCar.setLicensePlate(carDTO.getLicensePlate());
+        existingCar.setColor(carDTO.getColor());
+        existingCar.setBodyType(carDTO.getBodyType());
+        existingCar.setEngineType(carDTO.getEngineType());
+        existingCar.setTransmission(carDTO.getTransmission());
+
+        carRepository.save(existingCar);
+
+        return "redirect:/cars";
+    }
+
+
+
+    @GetMapping("/delete")
+    public String delete(@RequestParam("id") Long id) {
+        carRepository.deleteById(id);
+        return "redirect:/cars";  // redirect to new URL
     }
 }

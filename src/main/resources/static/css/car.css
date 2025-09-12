@@ -1,0 +1,139 @@
+/* Ocean-inspired background */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #a2d4f4, #d0f0fd);
+    margin: 0;
+    padding: 30px;
+    color: #023047;
+}
+
+/* Page title */
+h1 {
+    text-align: center;
+    color: #023e8a;
+    margin-bottom: 30px;
+    font-size: 2.5rem;
+    text-shadow: 1px 1px 2px rgba(0, 85, 136, 0.2);
+}
+
+/* Table styling */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 102, 204, 0.15);
+    background-color: #ffffff;
+}
+
+/* Table headers */
+th {
+    background: linear-gradient(to right, #219ebc, #023e8a);
+    color: #ffffff;
+    padding: 12px 10px;
+    text-align: center;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+}
+
+/* Table cells */
+td {
+    padding: 12px 10px;
+    text-align: center;
+    border-bottom: 1px solid #e0f7fa;
+    font-size: 0.95rem;
+    color: #024d67;
+}
+
+/* Zebra striping */
+tr:nth-child(even) {
+    background-color: #f1f9fc;
+}
+
+/* Row hover effect */
+tr:hover {
+    background-color: #caf0f8;
+    transition: background 0.3s ease;
+}
+
+/* Action links */
+a {
+    text-decoration: none;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Edit link */
+a[href*="edit"] {
+    color: #0077b6;
+    background-color: #e0f4ff;
+}
+
+a[href*="edit"]:hover {
+    background-color: #90e0ef;
+    color: #023e8a;
+}
+
+/* Delete link */
+a[href*="delete"] {
+    color: #d90429;
+    background-color: #ffdde0;
+}
+
+a[href*="delete"]:hover {
+    background-color: #ffb3ba;
+    color: #7b0913;
+}
+
+/* Button bar container */
+.button-bar {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Add button */
+a.add-button {
+    display: inline-block;
+    padding: 12px 20px;
+    background: linear-gradient(to right, #0077b6, #00b4d8);
+    color: white;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 119, 182, 0.4);
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+a.add-button:hover {
+    background: linear-gradient(to right, #023e8a, #0096c7);
+    box-shadow: 0 6px 20px rgba(2, 62, 138, 0.6);
+    transform: scale(1.05);
+}
+
+/* Logout button styled like Add button */
+.logout-button {
+    padding: 12px 20px;
+    background: linear-gradient(to right, #0077b6, #00b4d8);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 119, 182, 0.4);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.logout-button:hover {
+    background: linear-gradient(to right, #023e8a, #0096c7);
+    box-shadow: 0 6px 20px rgba(2, 62, 138, 0.6);
+    transform: scale(1.05);
+}
