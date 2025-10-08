@@ -1,7 +1,7 @@
 package com.crud.webdev2.Controller;
 
 import com.crud.webdev2.Model.User;
-import com.crud.webdev2.service.UserService;
+import com.crud.webdev2.Service.UserService;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;

@@ -1,6 +1,5 @@
 package com.crud.webdev2;
-
-import com.crud.webdev2.service.CustomUserDetailsService;
+import com.crud.webdev2.Service.CustomUserDetailsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -9,11 +8,10 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
+
 @Configuration
 public class SecurityConfig {
-
-    private final CustomUserDetailsService customUserDetailsService;
-
+    CustomUserDetailsService customUserDetailsService;
     public SecurityConfig(CustomUserDetailsService userDetailsService) {
         this.customUserDetailsService = userDetailsService;
     }
@@ -34,20 +32,21 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
+                .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**"))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/login", "/register", "/css/**").permitAll() // allow public
-                        .anyRequest().authenticated()                                 // protect others
+                        .requestMatchers("/api/**","/css/**", "/register").permitAll()   // public
+                        .requestMatchers("/login").anonymous()                // only allow if NOT logged in
+                        .anyRequest().authenticated()                         // secure everything else
                 )
                 .formLogin(login -> login
                         .loginPage("/login")
-                        .defaultSuccessUrl("/cars", true)  // Redirect to /cars after login
+                        .defaultSuccessUrl("/", true)// redirect after login
                         .permitAll()
                 )
                 .logout(logout -> logout
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/login?logout")
-                        .permitAll()
-                );
+                        .permitAll());
 
         return http.build();
     }

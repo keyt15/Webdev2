@@ -1,4 +1,4 @@
-package com.crud.webdev2.service;
+package com.crud.webdev2.Service;
 
 import com.crud.webdev2.Model.User;
 import com.crud.webdev2.Repository.UserRepository;
